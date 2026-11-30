@@ -4,7 +4,6 @@ import type { CSSProperties } from "react";
 import { cn } from "@/lib/utils";
 import { CoverflowCaption } from "./coverflow-caption";
 import { CoverflowNav } from "./coverflow-nav";
-import { CoverflowPagination } from "./coverflow-pagination";
 import { CoverflowStage } from "./coverflow-stage";
 import { DEFAULT_CARD_WIDTH } from "./constants";
 import type { CoverflowSlide, CoverflowTuning } from "./types";
@@ -27,7 +26,6 @@ export function CoverflowCarousel(props: CoverflowCarouselProps) {
     slides,
     cardWidth = DEFAULT_CARD_WIDTH,
     showCaption = false,
-    showPagination = false,
     showNavigation = false,
     label = "Cover carousel",
     className,
@@ -58,9 +56,6 @@ export function CoverflowCarousel(props: CoverflowCarouselProps) {
         {showNavigation && <CoverflowNav onPrevious={() => coverflow.nudge(-1)} onNext={() => coverflow.nudge(1)} />}
       </div>
       {showCaption && <CoverflowCaption key={coverflow.selected} slide={slides[coverflow.selected]} />}
-      {showPagination && (
-        <CoverflowPagination slides={slides} selected={coverflow.selected} onSelect={coverflow.goTo} />
-      )}
     </div>
   );
 }
