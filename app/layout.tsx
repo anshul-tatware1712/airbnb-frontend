@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: { siteName: SITE_NAME, type: "website" },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({ children, modal }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
@@ -23,7 +23,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <AppProviders>{children}</AppProviders>
+        <AppProviders>
+          {children}
+          {modal}
+        </AppProviders>
       </body>
     </html>
   );

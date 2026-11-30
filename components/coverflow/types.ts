@@ -9,6 +9,7 @@ export interface CoverflowSlide {
   alt: string;
   title?: string;
   subtitle?: string;
+  href?: string;
   meta?: CoverflowMeta[];
 }
 

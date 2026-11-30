@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
 import type { RefObject } from "react";
 import { cn } from "@/lib/utils";
+import { CoverflowImage } from "./coverflow-image";
 import type { CoverflowSlide } from "./types";
 import type { useCoverflow } from "./use-coverflow";
 
@@ -47,14 +47,7 @@ export function CoverflowStage({
             )}
             style={{ width: "var(--cf-card)" }}
           >
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              sizes="(min-width: 640px) 260px, 22vw"
-              draggable={false}
-              className="select-none object-cover"
-            />
+            <CoverflowImage src={slide.src} alt={slide.alt} />
           </div>
         ))}
       </div>

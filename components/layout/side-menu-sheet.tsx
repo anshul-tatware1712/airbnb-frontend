@@ -13,6 +13,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { menuLinks } from "@/lib/session/menu-links";
+import { useLogout } from "@/hooks/use-logout";
 import type { SessionUser } from "@/types/session";
 import { ThemeSegmented } from "./theme-segmented";
 
@@ -21,6 +22,8 @@ interface SideMenuSheetProps {
 }
 
 export function SideMenuSheet({ user }: SideMenuSheetProps) {
+  const logout = useLogout();
+
   return (
     <Sheet>
       <SheetTrigger asChild>
@@ -42,9 +45,18 @@ export function SideMenuSheet({ user }: SideMenuSheetProps) {
             </SheetClose>
           ))}
         </nav>
-        <div className="mt-auto space-y-2 p-4">
-          <p className="text-sm font-medium">Theme</p>
-          <ThemeSegmented />
+        <div className="mt-auto space-y-4 p-4">
+          {user && (
+            <SheetClose asChild>
+              <Button variant="outline" className="w-full" onClick={logout}>
+                Log out
+              </Button>
+            </SheetClose>
+          )}
+          <div className="space-y-2">
+            <p className="text-sm font-medium">Theme</p>
+            <ThemeSegmented />
+          </div>
         </div>
       </SheetContent>
     </Sheet>

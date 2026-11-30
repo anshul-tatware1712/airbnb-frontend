@@ -10,7 +10,7 @@ export default function MarketingLayout({ children }: LayoutProps<"/">) {
       >
         Skip to content
       </a>
-      <SiteHeader user={null} />
+      <SiteHeader />
       <main id="main" className="flex flex-1 flex-col">
         {children}
       </main>

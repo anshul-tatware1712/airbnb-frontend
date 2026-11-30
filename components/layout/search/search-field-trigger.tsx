@@ -16,8 +16,8 @@ export function SearchFieldTrigger({ label, value, className, ...props }: Search
       )}
       {...props}
     >
-      <span className="text-xs font-semibold">{label}</span>
-      <span className="text-sm text-muted-foreground">{value}</span>
+      <span className="w-full truncate text-xs font-semibold">{label}</span>
+      <span className="w-full truncate text-sm text-muted-foreground">{value}</span>
     </button>
   );
 }

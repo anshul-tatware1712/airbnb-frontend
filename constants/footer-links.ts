@@ -1,4 +1,4 @@
-import { MARKETS } from "./markets";
+import { DESTINATIONS } from "./destinations";
 import { ROUTES } from "./routes";
 
 export interface FooterLink {
@@ -11,14 +11,14 @@ export interface FooterColumn {
   links: FooterLink[];
 }
 
-const EXPLORED_MARKETS = MARKETS.slice(0, 6);
+const EXPLORED_DESTINATIONS = DESTINATIONS.slice(0, 6);
 
 export const FOOTER_COLUMNS: FooterColumn[] = [
   {
     title: "Explore",
-    links: EXPLORED_MARKETS.map(({ city }) => ({
-      label: city,
-      href: `${ROUTES.search}?city=${encodeURIComponent(city)}`,
+    links: EXPLORED_DESTINATIONS.map((country) => ({
+      label: country,
+      href: `${ROUTES.search}?country=${encodeURIComponent(country)}`,
     })),
   },
   {

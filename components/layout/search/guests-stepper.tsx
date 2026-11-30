@@ -2,7 +2,7 @@
 
 import { MinusIcon, PlusIcon } from "@animateicons/react/lucide";
 import { Button } from "@/components/ui/button";
-import { MAX_GUESTS } from "@/constants/markets";
+import { MAX_GUESTS } from "@/constants/destinations";
 
 interface GuestsStepperProps {
   value: number;

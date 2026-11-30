@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useScrolledPast } from "@/hooks/use-scrolled-past";
 import { useSearchDraft } from "@/hooks/use-search-draft";
-import type { SessionUser } from "@/types/session";
+import { useSessionUser } from "@/hooks/use-session-user";
 import { HostLink } from "./host-link";
 import { Logo } from "./logo";
 import { ProfileMenu } from "./profile-menu";
@@ -12,11 +12,8 @@ import { MobileSearchButton } from "./search/mobile-search-button";
 import { SearchSheet } from "./search/search-sheet";
 import { SideMenuSheet } from "./side-menu-sheet";
 
-interface SiteHeaderProps {
-  user: SessionUser | null;
-}
-
-export function SiteHeader({ user }: SiteHeaderProps) {
+export function SiteHeader() {
+  const user = useSessionUser();
   const { sentinelRef, scrolled } = useScrolledPast();
   const { draft, update, submit } = useSearchDraft();
   const [searchOpen, setSearchOpen] = useState(false);
@@ -30,7 +27,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
     <>
       <div ref={sentinelRef} aria-hidden className="pointer-events-none absolute top-24 h-px w-full" />
       <header className="sticky top-0 z-40 border-b bg-background/80 backdrop-blur">
-        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+        <div className="mx-auto flex h-20 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:grid md:grid-cols-[1fr_auto_1fr]">
           <Logo />
           <HeaderSearch
             collapsed={scrolled}
@@ -40,7 +37,7 @@ export function SiteHeader({ user }: SiteHeaderProps) {
             onSubmit={handleSubmit}
           />
           <MobileSearchButton onClick={() => setSearchOpen(true)} />
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 md:justify-self-end">
             <HostLink user={user} />
             <ProfileMenu user={user} />
             <SideMenuSheet user={user} />

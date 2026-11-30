@@ -12,6 +12,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { menuLinks } from "@/lib/session/menu-links";
+import { useLogout } from "@/hooks/use-logout";
 import type { SessionUser } from "@/types/session";
 import { ThemeMenuItems } from "./theme-menu-items";
 
@@ -20,6 +21,8 @@ interface ProfileMenuProps {
 }
 
 export function ProfileMenu({ user }: ProfileMenuProps) {
+  const logout = useLogout();
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -36,6 +39,12 @@ export function ProfileMenu({ user }: ProfileMenuProps) {
         ))}
         <DropdownMenuSeparator />
         <ThemeMenuItems />
+        {user && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={logout}>Log out</DropdownMenuItem>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

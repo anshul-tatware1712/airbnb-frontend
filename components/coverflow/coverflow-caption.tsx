@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import type { CoverflowSlide } from "./types";
 
 interface CoverflowCaptionProps {
@@ -12,7 +14,7 @@ export function CoverflowCaption({ slide }: CoverflowCaptionProps) {
       <p className="text-[15px] font-semibold tracking-tight text-foreground">{slide.title}</p>
       {slide.subtitle && <p className="mt-1 text-[13px] text-muted-foreground">{slide.subtitle}</p>}
       {slide.meta && slide.meta.length > 0 && (
-        <dl className="mt-10 w-full max-w-[230px] text-[12px]">
+        <dl className="mt-4 w-full max-w-[230px] text-[12px]">
           {slide.meta.map((row) => (
             <div key={row.label} className="flex justify-between py-[5px]">
               <dt className="text-muted-foreground">{row.label}</dt>
@@ -20,6 +22,11 @@ export function CoverflowCaption({ slide }: CoverflowCaptionProps) {
             </div>
           ))}
         </dl>
+      )}
+      {slide.href && (
+        <Button asChild size="sm" className="mt-4 rounded-full">
+          <Link href={slide.href}>View stay</Link>
+        </Button>
       )}
     </div>
   );

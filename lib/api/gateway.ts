@@ -1,7 +1,6 @@
-import "server-only";
-import { serverEnv } from "@/lib/env/server-env";
+import { publicEnv } from "@/lib/env/public-env";
 import { request } from "./request";
 
 export function gatewayRequest<T>(path: string, init?: RequestInit): Promise<T> {
-  return request<T>(serverEnv.GATEWAY_URL, path, init);
+  return request<T>(publicEnv.NEXT_PUBLIC_GATEWAY_URL, path, init);
 }

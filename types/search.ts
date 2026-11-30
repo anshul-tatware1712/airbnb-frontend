@@ -1,5 +1,5 @@
 export interface SearchDraft {
-  city: string | null;
+  country: string | null;
   checkIn: string | null;
   checkOut: string | null;
   guests: number;

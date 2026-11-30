@@ -3,8 +3,8 @@ import type { SearchDraft } from "@/types/search";
 
 const LABEL_DATE = "d MMM";
 
-export function cityLabel(draft: SearchDraft): string {
-  return draft.city ?? "Anywhere";
+export function countryLabel(draft: SearchDraft): string {
+  return draft.country ?? "Anywhere";
 }
 
 export function datesLabel(draft: SearchDraft): string {

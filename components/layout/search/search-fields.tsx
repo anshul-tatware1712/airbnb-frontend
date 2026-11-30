@@ -14,6 +14,9 @@ interface SearchFieldsProps extends SearchFieldProps {
 }
 
 const STACKED_FIELD = "w-full rounded-xl border px-4";
+const INLINE_WHERE = "w-44 shrink-0";
+const INLINE_WHEN = "w-40 shrink-0";
+const INLINE_WHO = "w-36 shrink-0";
 
 export function SearchFields({ orientation, draft, onChange, onSubmit }: SearchFieldsProps) {
   if (orientation === "stacked") {
@@ -31,11 +34,11 @@ export function SearchFields({ orientation, draft, onChange, onSubmit }: SearchF
 
   return (
     <div className="flex items-center">
-      <WhereField draft={draft} onChange={onChange} />
+      <WhereField draft={draft} onChange={onChange} className={INLINE_WHERE} />
       <Separator orientation="vertical" className="h-6" />
-      <WhenField draft={draft} onChange={onChange} />
+      <WhenField draft={draft} onChange={onChange} className={INLINE_WHEN} />
       <Separator orientation="vertical" className="h-6" />
-      <GuestsField draft={draft} onChange={onChange} />
+      <GuestsField draft={draft} onChange={onChange} className={INLINE_WHO} />
       <Button type="button" size="icon" className="ml-1 size-11 rounded-full" aria-label="Search" onClick={onSubmit}>
         <SearchIcon size={18} />
       </Button>
