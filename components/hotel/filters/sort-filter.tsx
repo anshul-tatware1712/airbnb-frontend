@@ -12,7 +12,7 @@ interface SortFilterProps {
 export function SortFilter({ value, onChange }: SortFilterProps) {
   return (
     <Select value={value} onValueChange={(next) => onChange(next as HotelSort)}>
-      <SelectTrigger className="w-48 rounded-full" aria-label="Sort stays">
+      <SelectTrigger className="h-10 w-48 rounded-full px-4" aria-label="Sort stays">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>

@@ -45,7 +45,6 @@ export interface RoomCategory {
 }
 
 export interface HotelFilters {
-  minStars: number;
   amenities: string[];
   maxPrice: number | null;
   sort: HotelSort;

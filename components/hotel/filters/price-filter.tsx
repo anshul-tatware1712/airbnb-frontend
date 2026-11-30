@@ -1,11 +1,13 @@
 "use client";
 
+import { BanknoteIcon } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { formatPrice } from "@/lib/format/currency";
+import { FilterChip } from "./filter-chip";
 
 interface PriceFilterProps {
   value: number | null;
@@ -21,9 +23,10 @@ export function PriceFilter({ value, currency, onChange }: PriceFilterProps) {
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" className="rounded-full">
+        <FilterChip selected={value !== null}>
+          <BanknoteIcon className="size-4" aria-hidden />
           {value ? `Up to ${formatPrice(value, currency)}` : "Max price"}
-        </Button>
+        </FilterChip>
       </PopoverTrigger>
       <PopoverContent align="start" className="w-64 space-y-3">
         <Label htmlFor="max-price">Maximum per night ({currency})</Label>

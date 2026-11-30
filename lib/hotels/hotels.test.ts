@@ -37,31 +37,31 @@ describe("currencyForCountry", () => {
 });
 
 describe("toSearchParams", () => {
-  it("maps the star filter onto the 0-10 database rating", () => {
-    const params = toSearchParams({ country: "Spain", minStars: 4.5, maxPrice: 90, amenities: ["Wifi", "Pool"] });
-    expect(params).toEqual({ country: "Spain", minRating: 9, maxPrice: 90, amenities: "Wifi,Pool" });
+  it("maps filters onto API params", () => {
+    const params = toSearchParams({ country: "Spain", maxPrice: 90, amenities: ["Wifi", "Pool"] });
+    expect(params).toEqual({ country: "Spain", maxPrice: 90, amenities: "Wifi,Pool" });
   });
 
   it("omits empty filters", () => {
-    expect(toSearchParams({ minStars: 0, amenities: [], maxPrice: null, limit: 12 })).toEqual({ limit: 12 });
+    expect(toSearchParams({ amenities: [], maxPrice: null, limit: 12 })).toEqual({ limit: 12 });
   });
 });
 
 describe("filter URL helpers", () => {
   it("round-trips filters through the query string", () => {
-    const filters = { minStars: 4.5, maxPrice: 200, amenities: ["Wifi", "Kitchen"], sort: "price-asc" as const };
+    const filters = { maxPrice: 200, amenities: ["Wifi", "Kitchen"], sort: "price-asc" as const };
     const params = filtersToParams(filters);
     expect(parseFilters(params)).toEqual(filters);
   });
 
   it("falls back to defaults for junk input", () => {
-    const params = new URLSearchParams("stars=abc&sort=hax&maxPrice=-3");
-    expect(parseFilters(params)).toEqual({ minStars: 0, maxPrice: null, amenities: [], sort: "rating" });
+    const params = new URLSearchParams("sort=hax&maxPrice=-3");
+    expect(parseFilters(params)).toEqual({ maxPrice: null, amenities: [], sort: "rating" });
   });
 
   it("builds search links with country, filters and page", () => {
-    const filters = { minStars: 4, maxPrice: null, amenities: ["Wifi"], sort: "rating" as const };
-    expect(searchUrl("Spain", filters, 3)).toBe("/search?stars=4&amenities=Wifi&country=Spain&page=3");
-    expect(searchUrl(null, { ...filters, minStars: 0, amenities: [] })).toBe("/search");
+    const filters = { maxPrice: null, amenities: ["Wifi"], sort: "rating" as const };
+    expect(searchUrl("Spain", filters, 3)).toBe("/search?amenities=Wifi&country=Spain&page=3");
+    expect(searchUrl(null, { ...filters, amenities: [] })).toBe("/search");
   });
 });

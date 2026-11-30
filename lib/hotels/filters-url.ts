@@ -24,7 +24,6 @@ function positiveNumber(value: string | null): number | null {
 export function parseFilters(params: ParamReader): HotelFilters {
   const sort = params.get("sort") as HotelSort;
   return {
-    minStars: positiveNumber(params.get("stars")) ?? DEFAULT_FILTERS.minStars,
     maxPrice: positiveNumber(params.get("maxPrice")),
     amenities: params.get("amenities")?.split(",").filter(Boolean) ?? [],
     sort: SORTS.includes(sort) ? sort : DEFAULT_FILTERS.sort,
@@ -33,7 +32,6 @@ export function parseFilters(params: ParamReader): HotelFilters {
 
 export function filtersToParams(filters: HotelFilters): URLSearchParams {
   const params = new URLSearchParams();
-  if (filters.minStars) params.set("stars", String(filters.minStars));
   if (filters.maxPrice) params.set("maxPrice", String(filters.maxPrice));
   if (filters.amenities.length) params.set("amenities", filters.amenities.join(","));
   if (filters.sort !== DEFAULT_FILTERS.sort) params.set("sort", filters.sort);
