@@ -14,6 +14,10 @@ export interface RawHotel {
   longitude: string | null;
 }
 
+export interface RawHotelDetail extends RawHotel {
+  amenities?: string[];
+}
+
 export interface HotelCardData {
   id: number;
   name: string;
@@ -23,6 +27,21 @@ export interface HotelCardData {
   price: number | null;
   rating: number | null;
   currency: string;
+}
+
+export interface HotelDetail extends HotelCardData {
+  address: string;
+  description: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  amenities: string[];
+}
+
+export interface RoomCategory {
+  id: number;
+  roomType: string;
+  price: number;
+  roomCount: number;
 }
 
 export interface HotelFilters {

@@ -17,7 +17,7 @@ export function WhenField({ draft, onChange, className }: WhenFieldProps) {
         <SearchFieldTrigger label="When" value={datesLabel(draft)} className={className} />
       </PopoverTrigger>
       <PopoverContent align="center" className="w-auto p-0">
-        <DateRangeCalendar draft={draft} onChange={onChange} />
+        <DateRangeCalendar value={draft} onChange={onChange} />
       </PopoverContent>
     </Popover>
   );

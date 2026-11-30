@@ -27,7 +27,7 @@ export const FILTER_AMENITIES = [
 ] as const;
 
 export const STARS_TO_DB_RATING = 2;
-export const HOME_ROW_SIZE = 12;
+export const HOME_ROW_SIZE = 6;
 export const SEARCH_PAGE_SIZE = 12;
 export const HERO_COUNTRIES = ["Portugal", "Brazil", "Spain", "Turkey", "Australia"] as const;
 export const HERO_PER_COUNTRY = 2;

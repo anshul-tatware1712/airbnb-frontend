@@ -1,7 +1,10 @@
-export interface SearchDraft {
-  country: string | null;
+export interface StayDates {
   checkIn: string | null;
   checkOut: string | null;
+}
+
+export interface SearchDraft extends StayDates {
+  country: string | null;
   guests: number;
 }
 

@@ -4,14 +4,20 @@ import { parseISO, startOfToday } from "date-fns";
 import type { DateRange } from "react-day-picker";
 import { Calendar } from "@/components/ui/calendar";
 import { toIsoDate } from "@/lib/format/dates";
-import type { SearchDraft, SearchFieldProps } from "@/types/search";
+import type { StayDates } from "@/types/search";
 
-function toRange(draft: SearchDraft): DateRange | undefined {
-  if (!draft.checkIn) return undefined;
-  return { from: parseISO(draft.checkIn), to: draft.checkOut ? parseISO(draft.checkOut) : undefined };
+interface DateRangeCalendarProps {
+  value: StayDates;
+  onChange: (dates: StayDates) => void;
+  months?: number;
 }
 
-export function DateRangeCalendar({ draft, onChange }: SearchFieldProps) {
+function toRange(value: StayDates): DateRange | undefined {
+  if (!value.checkIn) return undefined;
+  return { from: parseISO(value.checkIn), to: value.checkOut ? parseISO(value.checkOut) : undefined };
+}
+
+export function DateRangeCalendar({ value, onChange, months = 2 }: DateRangeCalendarProps) {
   const handleSelect = (range: DateRange | undefined) => {
     onChange({
       checkIn: range?.from ? toIsoDate(range.from) : null,
@@ -22,11 +28,11 @@ export function DateRangeCalendar({ draft, onChange }: SearchFieldProps) {
   return (
     <Calendar
       mode="range"
-      numberOfMonths={2}
-      selected={toRange(draft)}
+      numberOfMonths={months}
+      selected={toRange(value)}
       onSelect={handleSelect}
       disabled={{ before: startOfToday() }}
-      defaultMonth={draft.checkIn ? parseISO(draft.checkIn) : undefined}
+      defaultMonth={value.checkIn ? parseISO(value.checkIn) : undefined}
     />
   );
 }

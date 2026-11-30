@@ -1,8 +1,8 @@
 import { currencyForCountry } from "@/lib/format/currency";
 import type { HotelCardData, RawHotel } from "@/types/hotel";
 
-function toNumber(value: string | null): number | null {
-  if (value === null) return null;
+export function toNumber(value: string | null | undefined): number | null {
+  if (value === null || value === undefined) return null;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : null;
 }

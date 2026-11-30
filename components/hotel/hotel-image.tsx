@@ -9,10 +9,11 @@ interface HotelImageProps {
   src: string | null;
   alt: string;
   sizes: string;
+  priority?: boolean;
   className?: string;
 }
 
-export function HotelImage({ src, alt, sizes, className }: HotelImageProps) {
+export function HotelImage({ src, alt, sizes, priority, className }: HotelImageProps) {
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -29,6 +30,7 @@ export function HotelImage({ src, alt, sizes, className }: HotelImageProps) {
       alt={alt}
       fill
       sizes={sizes}
+      priority={priority}
       onError={() => setFailed(true)}
       className={cn("object-cover", className)}
     />
