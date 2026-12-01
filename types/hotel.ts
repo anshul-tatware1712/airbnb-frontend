@@ -16,6 +16,10 @@ export interface RawHotel {
 
 export interface RawHotelDetail extends RawHotel {
   amenities?: string[];
+  cleaningFee?: string | null;
+  extraPersonFee?: string | null;
+  guestsIncluded?: number | null;
+  maxGuests?: number | null;
 }
 
 export interface HotelCardData {
@@ -35,11 +39,17 @@ export interface HotelDetail extends HotelCardData {
   latitude: number | null;
   longitude: number | null;
   amenities: string[];
+  cleaningFee: number;
+  extraPersonFee: number;
+  guestsIncluded: number;
+  maxGuests: number;
 }
+
+export type RoomType = "SINGLE" | "DOUBLE" | "FAMILY" | "DELUXE" | "SUITE";
 
 export interface RoomCategory {
   id: number;
-  roomType: string;
+  roomType: RoomType;
   price: number;
   roomCount: number;
 }

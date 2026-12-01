@@ -4,14 +4,17 @@ import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { useRoomCategories } from "@/hooks/use-room-categories";
 import { useSessionUser } from "@/hooks/use-session-user";
-import { formatPrice } from "@/lib/format/currency";
 import { loginHref } from "@/lib/auth/safe-redirect";
+import { formatPrice } from "@/lib/format/currency";
 import { quoteStay } from "@/lib/hotels/stay";
 import type { HotelDetail } from "@/types/hotel";
 import type { StayDates } from "@/types/search";
+import { BookingBreakdown } from "./booking-breakdown";
 import { BookingDates } from "./booking-dates";
 import { BookingGuests } from "./booking-guests";
+import { RoomTypeSelector } from "./room-type-selector";
 
 interface BookingCardProps {
   hotel: HotelDetail;
@@ -23,9 +26,17 @@ export function BookingCard({ hotel }: BookingCardProps) {
   const router = useRouter();
   const pathname = usePathname();
   const user = useSessionUser();
+  const { data: categories = [] } = useRoomCategories(hotel.id);
   const [dates, setDates] = useState(NO_DATES);
   const [guests, setGuests] = useState(1);
-  const quote = quoteStay(hotel.price, dates.checkIn, dates.checkOut);
+  const [chosenId, setChosenId] = useState<number | null>(null);
+  const selected = categories.find((category) => category.id === chosenId) ?? categories[0] ?? null;
+  const nightlyPrice = selected?.price ?? hotel.price;
+  const quote = quoteStay(
+    nightlyPrice === null ? null : { nightlyPrice, guests, ...hotel },
+    dates.checkIn,
+    dates.checkOut,
+  );
 
   const reserve = () => {
     if (!user) return router.push(loginHref(pathname));
@@ -35,31 +46,37 @@ export function BookingCard({ hotel }: BookingCardProps) {
 
   return (
     <aside className="space-y-4 rounded-2xl border p-5 shadow-sm lg:sticky lg:top-4">
-      {hotel.price !== null && (
+      {nightlyPrice !== null && (
         <p>
-          <span className="text-2xl font-semibold">{formatPrice(hotel.price, hotel.currency)}</span>{" "}
+          <span className="text-2xl font-semibold">{formatPrice(nightlyPrice, hotel.currency)}</span>{" "}
           <span className="text-muted-foreground">per night</span>
         </p>
       )}
+      <RoomTypeSelector
+        categories={categories}
+        selectedId={selected?.id ?? null}
+        currency={hotel.currency}
+        onSelect={setChosenId}
+      />
       <BookingDates value={dates} onChange={setDates} />
-      <BookingGuests value={guests} onChange={setGuests} />
+      <BookingGuests value={guests} max={hotel.maxGuests} onChange={setGuests} />
+      {hotel.extraPersonFee > 0 && (
+        <p className="text-xs text-muted-foreground">
+          Includes {hotel.guestsIncluded} {hotel.guestsIncluded === 1 ? "guest" : "guests"}. Each additional guest is{" "}
+          {formatPrice(hotel.extraPersonFee, hotel.currency)} per night.
+        </p>
+      )}
       <Button size="lg" className="h-12 w-full text-base" onClick={reserve}>
         Reserve
       </Button>
       <p className="text-center text-sm text-muted-foreground">You won&apos;t be charged yet</p>
-      {quote && hotel.price !== null && (
-        <dl className="space-y-2 border-t pt-4 text-sm">
-          <div className="flex justify-between">
-            <dt>
-              {formatPrice(hotel.price, hotel.currency)} x {quote.nights} {quote.nights === 1 ? "night" : "nights"}
-            </dt>
-            <dd>{formatPrice(quote.total, hotel.currency)}</dd>
-          </div>
-          <div className="flex justify-between border-t pt-2 font-semibold">
-            <dt>Total</dt>
-            <dd>{formatPrice(quote.total, hotel.currency)}</dd>
-          </div>
-        </dl>
+      {quote && nightlyPrice !== null && (
+        <BookingBreakdown
+          quote={quote}
+          nightlyPrice={nightlyPrice}
+          extraPersonFee={hotel.extraPersonFee}
+          currency={hotel.currency}
+        />
       )}
     </aside>
   );

@@ -2,15 +2,29 @@ import { describe, expect, it } from "vitest";
 import { toHotelDetail } from "./detail";
 import { osmEmbedUrl, quoteStay } from "./stay";
 
+const pricing = { nightlyPrice: 100, guests: 2, guestsIncluded: 2, extraPersonFee: 15, cleaningFee: 30 };
+
 describe("quoteStay", () => {
-  it("multiplies nights by the nightly price", () => {
-    expect(quoteStay(120, "2026-12-24", "2026-12-27")).toEqual({ nights: 3, total: 360 });
+  it("adds the cleaning fee to nights times the nightly price", () => {
+    expect(quoteStay(pricing, "2026-12-24", "2026-12-27")).toEqual({
+      nights: 3,
+      roomTotal: 300,
+      extraGuests: 0,
+      extraGuestsTotal: 0,
+      cleaningFee: 30,
+      total: 330,
+    });
   });
 
-  it("returns null until a full valid range and a price exist", () => {
-    expect(quoteStay(120, "2026-12-24", null)).toBeNull();
+  it("charges the extra person fee per night only beyond the included guests", () => {
+    const quote = quoteStay({ ...pricing, guests: 4 }, "2026-12-24", "2026-12-26");
+    expect(quote).toMatchObject({ extraGuests: 2, extraGuestsTotal: 60, total: 290 });
+  });
+
+  it("returns null until a full valid range and pricing exist", () => {
+    expect(quoteStay(pricing, "2026-12-24", null)).toBeNull();
     expect(quoteStay(null, "2026-12-24", "2026-12-26")).toBeNull();
-    expect(quoteStay(120, "2026-12-26", "2026-12-26")).toBeNull();
+    expect(quoteStay(pricing, "2026-12-26", "2026-12-26")).toBeNull();
   });
 });
 
