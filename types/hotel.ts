@@ -10,6 +10,7 @@ export interface RawHotel {
   description: string | null;
   price: string | null;
   rating: string | null;
+  reviewCount?: number | null;
   latitude: string | null;
   longitude: string | null;
 }
@@ -30,7 +31,15 @@ export interface HotelCardData {
   imageUrl: string | null;
   price: number | null;
   rating: number | null;
+  reviewCount: number;
   currency: string;
+}
+
+export interface HotelReview {
+  id: number;
+  reviewerName: string;
+  comment: string;
+  reviewedAt: string;
 }
 
 export interface HotelDetail extends HotelCardData {

@@ -16,6 +16,7 @@ export function toHotelCard(raw: RawHotel): HotelCardData {
     imageUrl: raw.imageUrl,
     price: toNumber(raw.price),
     rating: toNumber(raw.rating),
+    reviewCount: raw.reviewCount ?? 0,
     currency: currencyForCountry(raw.country),
   };
 }

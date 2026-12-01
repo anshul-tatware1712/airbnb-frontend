@@ -14,6 +14,11 @@ export function DetailHeader({ hotel }: DetailHeaderProps) {
         <span className="flex items-center gap-1 text-foreground">
           <StarIcon className="size-4 fill-current" aria-hidden />
           {formatRating(hotel.rating)}
+          {hotel.reviewCount > 0 && (
+            <span className="text-muted-foreground">
+              ({hotel.reviewCount} {hotel.reviewCount === 1 ? "review" : "reviews"})
+            </span>
+          )}
         </span>
         <span>
           {hotel.city}, {hotel.country}

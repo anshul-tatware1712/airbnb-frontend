@@ -5,7 +5,8 @@ import { formatRating } from "@/lib/format/rating";
 import type { HotelCardData } from "@/types/hotel";
 import { HotelImage } from "./hotel-image";
 
-const FAVOURITE_RATING = 9;
+const FAVOURITE_RATING = 9.8;
+const FAVOURITE_MIN_REVIEWS = 20;
 const CARD_SIZES = "(min-width: 1280px) 22vw, (min-width: 768px) 33vw, 80vw";
 
 interface HotelCardProps {
@@ -13,7 +14,7 @@ interface HotelCardProps {
 }
 
 export function HotelCard({ hotel }: HotelCardProps) {
-  const isFavourite = (hotel.rating ?? 0) >= FAVOURITE_RATING;
+  const isFavourite = (hotel.rating ?? 0) >= FAVOURITE_RATING && hotel.reviewCount >= FAVOURITE_MIN_REVIEWS;
 
   return (
     <Link

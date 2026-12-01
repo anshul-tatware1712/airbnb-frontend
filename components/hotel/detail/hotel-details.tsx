@@ -5,6 +5,7 @@ import { DetailAmenities } from "./detail-amenities";
 import { DetailDescription } from "./detail-description";
 import { DetailHeader } from "./detail-header";
 import { DetailMap } from "./detail-map";
+import { DetailReviews } from "./detail-reviews";
 
 interface HotelDetailsProps {
   hotel: HotelDetail;
@@ -22,6 +23,7 @@ export function HotelDetails({ hotel }: HotelDetailsProps) {
           <DetailDescription text={hotel.description} />
           <DetailAmenities amenities={hotel.amenities} />
           <DetailMap hotel={hotel} />
+          <DetailReviews hotel={hotel} />
         </div>
         <BookingCard hotel={hotel} />
       </div>
